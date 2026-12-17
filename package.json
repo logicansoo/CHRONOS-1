@@ -1,0 +1,24 @@
+{
+  "name": "chronos-civilization-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first world knowledge atlas",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=26.15.0 <27",
+    "npm": ">=12.2.3 <13"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "test": "node --test tests/release.test.cjs tests/server.test.cjs",
+    "build": "node tools/build.cjs && node tools/render-previews.cjs",
+    "check": "npm test && npm run build:check",
+    "build:check": "node tools/build.cjs --check && node tools/render-previews.cjs --check",
+    "serve": "node tools/serve.cjs",
+    "test:python": "python -m unittest discover -s tests -p test_*.py",
+    "test:browser": "node --test tests/browser.test.cjs",
+    "release": "npm run check && node tools/release.cjs",
+    "build:pages": "npm run build:check && node tools/build-pages.cjs"
+  }
+}
